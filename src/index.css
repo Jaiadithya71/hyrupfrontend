@@ -1,0 +1,164 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    /* Core Colors - RGB Channels for Tailwind Opacity Support */
+    --background: 188 183 172;
+    /* #bcb7ac */
+    --foreground: 26 26 26;
+    /* #1a1a1a */
+    --accent: 233 93 87;
+    /* #e95d57 */
+
+    /* Additional Colors */
+    --highlight: 172 75 255;
+    /* #ac4bff */
+
+    /* Fonts */
+    --font-primary: 'Inter', system-ui, sans-serif;
+    --font-system: 'IBM Plex Mono', monospace;
+
+    /* Spacing */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+
+    --radius-md: 4px;
+}
+
+[data-theme='dark'] {
+    --background: 5 5 5;
+    /* #050505 */
+    --foreground: 245 244 242;
+    /* #f5f4f2 */
+}
+
+@layer base {
+    body {
+        @apply bg-background text-foreground font-sans antialiased;
+        font-family: var(--font-primary);
+        line-height: 1.5;
+        position: relative;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 50;
+        opacity: 0.4;
+        mix-blend-mode: overlay;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+@layer components {
+
+    /* Extracted Custom Classes */
+    .headline-xl {
+        font-family: var(--font-primary);
+        letter-spacing: -0.02em;
+        font-size: clamp(2.5rem, 6vw, 5rem);
+        font-weight: 700;
+        line-height: 1.1;
+    }
+
+    .headline-lg {
+        font-family: var(--font-primary);
+        letter-spacing: -0.01em;
+        font-size: clamp(1.75rem, 4vw, 3rem);
+        font-weight: 600;
+        line-height: 1.2;
+    }
+
+    .headline-md {
+        font-family: var(--font-primary);
+        font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+        font-weight: 600;
+        line-height: 1.3;
+    }
+
+    .btn {
+        font-family: var(--font-system);
+        padding: var(--space-sm) var(--space-lg);
+        border-radius: var(--radius-md);
+        cursor: pointer;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        border: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .btn-primary {
+        background-color: rgb(var(--accent));
+        color: #000;
+    }
+
+    .btn-primary:hover {
+        opacity: 0.9;
+        transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+        background-color: rgb(var(--foreground));
+        /* Default to black/dark text color as bg */
+        color: rgb(var(--background));
+        /* Text is background color */
+    }
+
+    .btn-secondary:hover {
+        opacity: 0.9;
+    }
+
+    .btn-ghost {
+        background-color: transparent;
+        color: rgb(var(--foreground));
+    }
+
+    .btn-ghost:hover {
+        background-color: rgba(var(--foreground), 0.05);
+    }
+
+    .system-text {
+        font-family: var(--font-system);
+        font-size: 0.875rem;
+        line-height: 1.6;
+    }
+
+    .system-text-sm {
+        font-family: var(--font-system);
+        font-size: 0.75rem;
+        line-height: 1.5;
+    }
+}
+
+/* Utilities */
+.text-accent {
+    color: rgb(var(--accent));
+}
+
+.bg-accent {
+    background-color: rgb(var(--accent));
+}
+
+.border-accent {
+    border-color: rgb(var(--accent));
+}
